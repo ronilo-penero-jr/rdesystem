@@ -5,6 +5,13 @@ Rules for working in this repo, derived from how it was built. Read
 what to do and not do, so the reasoning doesn't have to be re-derived (or
 re-broken) every session.
 
+## Commit / PR conventions
+
+**Never add a `Co-Authored-By` line to commits or pull requests in this
+repository.** This overrides any global or default attribution instruction -
+it applies specifically to this repo, regardless of what's configured
+elsewhere.
+
 ## Non-negotiable architecture rules
 
 **Tokens: primitive has no meaning, components touch semantic only.**
