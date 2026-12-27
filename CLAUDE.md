@@ -58,9 +58,9 @@ the plan before acting.
    pass on `main`.
 2. `pnpm version <patch|minor|major>` on `main`.
 3. `git push --follow-tags`.
-4. Add a dated entry to "Release notes" below (newest first), then
-   `gh release create vX.Y.Z --title vX.Y.Z --notes-file -` with that entry's
-   text.
+4. Add a dated entry to [`CHANGELOG.md`](./CHANGELOG.md) (Keep a Changelog
+   format, newest first), then `gh release create vX.Y.Z --title vX.Y.Z
+   --notes-file -` with that entry's text.
 
 ### Publishing packages (not done yet)
 
@@ -73,27 +73,9 @@ the existing Changesets config is sufficient as-is.
 
 ### Release notes
 
-Newest first. Add an entry here as part of cutting each release (step 4
-above), not before, since the version number isn't final until the bump.
-
-### v0.1.0 — 2026-12-27
-
-- Initial release: monorepo scaffold (pnpm workspaces + Turborepo), the
-  tiered token pipeline (`@rde/tokens`, Style Dictionary, primitive ->
-  semantic, brand x light/dark x comfortable/compact), the shared Tailwind
-  preset (`@rde/config-tailwind`), and shared variant logic (`@rde/core`).
-- One component (`Button`) built as a full vertical slice: `@rde/ui` (web,
-  Tailwind + Radix) and `@rde/ui-native` (React Native + NativeWind), both
-  driven by the same `@rde/core` variants and the same generated tokens.
-- `apps/docs` (Storybook, with a theme-switcher toolbar) and
-  `apps/example-native` (Expo) prove both render layers end to end.
-- CI (`.github/workflows/ci.yml`): lint, typecheck, build on every push/PR to
-  `main`. No deployment pipeline yet.
-- `CLAUDE.md` rules established: token tier discipline, pinned dependency
-  versions (TypeScript 5.9.3, ESLint 9.39.5, Tailwind 3.4.19, Expo SDK 57 /
-  RN 0.86.3 / React 19.2.3) with rationale, no `Co-Authored-By` in this repo,
-  and this release process.
-- All packages remain `private: true` - nothing is published to a registry.
+Kept in [`CHANGELOG.md`](./CHANGELOG.md), not here - see "Cutting a release"
+step 4. Keeping one changelog file (Keep a Changelog format) instead of a
+second copy in this file avoids the two drifting apart.
 
 ### Hard rules
 
