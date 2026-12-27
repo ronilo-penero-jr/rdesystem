@@ -31,5 +31,25 @@
       "fontSize": { "$value": "{font.size.base}", "$type": "dimension" },
       "radius": { "$value": "{radius.md}", "$type": "dimension" }
     }
+  },
+  "input": {
+    "sm": {
+      "height": { "$value": "{space.6}", "$type": "dimension" },
+      "paddingX": { "$value": "{space.2}", "$type": "dimension" },
+      "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" },
+      "radius": { "$value": "{radius.sm}", "$type": "dimension" }
+    },
+    "md": {
+      "height": { "$value": "{space.8}", "$type": "dimension" },
+      "paddingX": { "$value": "{space.3}", "$type": "dimension" },
+      "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" },
+      "radius": { "$value": "{radius.sm}", "$type": "dimension" }
+    },
+    "lg": {
+      "height": { "$value": "{space.10}", "$type": "dimension" },
+      "paddingX": { "$value": "{space.4}", "$type": "dimension" },
+      "fontSize": { "$value": "{font.size.base}", "$type": "dimension" },
+      "radius": { "$value": "{radius.md}", "$type": "dimension" }
+    }
   }
 }

@@ -73,6 +73,36 @@ semantic token entry is the real artifact.
 
 ## Components
 
-Only `Button` exists today (`@rde/core` variants, `@rde/ui` web, `@rde/ui-native`
-native) — see `CLAUDE.md`'s "deliberately deferred" section before assuming
-a missing component is an oversight.
+`Button` and `SearchBar` exist today (`@rde/core` variants, `@rde/ui` web,
+`@rde/ui-native` native) — see `CLAUDE.md`'s "deliberately deferred" section
+before assuming a missing component is an oversight.
+
+## Rule: search is never debounced
+
+A search input must never fire its search on a debounced keystroke timer.
+Debounced-as-you-type search is non-negotiable *out*: it makes the result set
+change under the user's cursor at an interval they didn't ask for, hides
+whether a search is "live" or stale, and costs a network/query call per
+keystroke instead of per intent.
+
+Every search control instead:
+
+- Always renders a visible search button next to the input - there is no
+  icon-only or button-less search field in this system.
+- Submits on explicit intent only: clicking that button, or pressing Enter/
+  Return while focused in the field. Nothing else triggers a search.
+
+`SearchBar` (`@rde/ui`, `@rde/ui-native`) is the implementation of this rule -
+on web it's a native `<form>` so Enter-to-submit comes for free and correct
+(no manual keydown handling); on native, the keyboard's search/return key
+and the button both call the same submit handler. Don't build a new
+search field that bypasses `SearchBar` to add live/instant results; if a
+future need genuinely requires live results, that's a deliberate product
+decision to revisit this rule, not a default to slide back into per-component.
+
+### SearchBar sizing tokens (per density)
+
+- `input.<sm|md|lg>.<height|paddingX|fontSize|radius>` - same shape as the
+  `button.*` roles above, and deliberately matched height-for-height per size
+  (`input.md.height` == `button.md.height`, etc.) so a `SearchBar` and an
+  adjacent `Button` of the same size align in a row without extra styling.

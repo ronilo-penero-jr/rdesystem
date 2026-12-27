@@ -2,7 +2,7 @@ import "./global.css";
 import * as React from "react";
 import { SafeAreaView, Text, View } from "react-native";
 import { vars } from "nativewind";
-import { Button } from "@rde/ui-native";
+import { Button, SearchBar } from "@rde/ui-native";
 import { themeVars } from "@rde/tokens/vars";
 import type { ThemeId } from "@rde/tokens/theme";
 
@@ -24,6 +24,11 @@ export default function App() {
     <View style={vars(themeVars[themeId])} className="flex-1">
       <SafeAreaView className="flex-1 items-center justify-center gap-inset-md bg-canvas">
         <Text className="text-foreground text-btn-lg">{themeId}</Text>
+        <SearchBar
+          placeholder="Search..."
+          onSearch={(value) => console.log("search:", value)}
+          style={{ width: 280 }}
+        />
         <View className="flex-row gap-inset-sm">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
