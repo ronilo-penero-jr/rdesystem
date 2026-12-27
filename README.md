@@ -5,6 +5,11 @@ library, and a React Native component library, built so the same visual
 language can be reused across promotional sites, SaaS apps, ERPs, and mobile
 apps without copy-pasting components between repos.
 
+> Working on this repo with Claude Code? Read [`CLAUDE.md`](./CLAUDE.md)
+> first - it has the non-negotiable architecture rules, the pinned dependency
+> versions and why, and the process rules that caught real bugs while this
+> was scaffolded.
+
 ## Layout
 
 ```
@@ -50,40 +55,15 @@ slice before anything else was scaffolded - token -> Tailwind preset -> cva ->
 web component -> native component -> Storybook -> Expo app - specifically to
 prove this chain works before more components are added on top of it.
 
-## Pinned versions and why
+## Pinned versions, and why `@rde/ui-native` ships source
 
-Every dependency below was checked against the live npm registry while
-scaffolding (Dec 2026), not assumed from training data - several defaults
-would have been wrong:
-
-- **TypeScript 5.9.3**, not the registry's "latest" (7.x, the new Go-ported
-  compiler): `typescript-eslint` doesn't support it yet.
-- **ESLint 9.39.5**, not 10.x: `eslint-plugin-react` / `eslint-plugin-react-native`
-  cap at ESLint 9.
-- **Tailwind CSS 3.4.19**, not 4.x: NativeWind 4 (stable) only supports
-  Tailwind v3; the v4-compatible NativeWind is still an RC. Using v3 for both
-  `ui` and `ui-native` also means one preset format works for both.
-- **Expo SDK 57 / React Native 0.86.3 / React 19.2.3**, not "latest" (58):
-  chosen because NativeWind's SDK-57-aligned reanimated/worklets pairing
-  (`react-native-reanimated@4.5.5` + `react-native-worklets@0.10.5`) is what
-  cleanly satisfies `expo-modules-core`'s peer range with no version
-  conflicts - verified by actually running `pnpm install` and fixing what it
-  flagged, not by reasoning about ranges on paper.
-
-Revisit these when the ecosystem catches up - that's a version bump, not a
-redesign, because nothing in the architecture depends on a specific major.
-
-## `@rde/ui-native` ships source, not a build
-
-Unlike `@rde/ui` (built with `tsup`), `@rde/ui-native`'s `main` points
-straight at `src/index.ts`. NativeWind's `className` support is a JSX
-transform that runs when the *consuming app's* Metro bundles the file: if the
-library pre-compiled its JSX away before publishing (the usual
-`react-native-builder-bob` flow), there would be no JSX left for NativeWind to
-transform, and `className` would silently do nothing. Shipping source works
-because every consumer today is inside this same pnpm workspace, and Metro
-bundles workspace packages like local code. See `packages/ui-native/README.md`
-before publishing this package outside the monorepo.
+Dependencies here are deliberately pinned below "latest" in a few places
+(TypeScript, ESLint, Tailwind, the Expo/React Native trio), and
+`@rde/ui-native` ships TypeScript source rather than a build. Both decisions
+came from real breakage, not preference - see the version table and the JSX
+transform explanation in [`CLAUDE.md`](./CLAUDE.md#pinned-dependency-versions---do-not-bump-without-re-verifying)
+rather than duplicating it here; that file is what stays current as the
+ecosystem catches up.
 
 ## Commands
 
