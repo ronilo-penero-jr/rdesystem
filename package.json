@@ -1,7 +1,7 @@
 {
   "name": "rdesystem",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cross-platform design system: tokens, web UI (React/Tailwind) and native UI (React Native/NativeWind) kept in sync from a single source of truth.",
   "engines": {
     "node": ">=20"
