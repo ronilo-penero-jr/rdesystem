@@ -12,6 +12,84 @@ repository.** This overrides any global or default attribution instruction -
 it applies specifically to this repo, regardless of what's configured
 elsewhere.
 
+## Releases
+
+Adapted from `inventory-api`'s release process to this repo's actual shape:
+one branch (`main`), no deployment pipeline, and every package still
+`private: true` (nothing is published to a registry yet). Don't import the
+parts of that model that don't apply here (multi-branch promotion,
+merge-bypass permissions, database migrations, ECS rollback) - if this repo
+ever grows a real deploy pipeline or publishes packages publicly, extend this
+section to match `inventory-api`'s pattern instead of improvising a new one.
+
+### Versioning
+
+- SemVer (`MAJOR.MINOR.PATCH[-PRERELEASE]`). The **root** `package.json#version`
+  is the whole-repo release marker - it tracks milestones of the monorepo as a
+  whole, separately from the individual version in each `packages/*/package.json`
+  (those stay independent and only start mattering once a package is actually
+  published; see "Publishing packages" below).
+- Bump the root version only with `pnpm version` (never hand-edit the `version`
+  field): `pnpm version patch|minor|major`, or `pnpm version prerelease --preid=rc`
+  for a pre-release if one is ever needed. `pnpm version` creates a commit + an
+  annotated tag; push both with `git push --follow-tags`.
+- Tag format: `vX.Y.Z[-rc.N]`.
+
+### What actually happens on a release
+
+- **Nothing deploys.** This repo has no deployment pipeline. `.github/workflows/ci.yml`
+  runs lint/typecheck/build on every push/PR to `main` regardless of tags - a
+  tag triggers nothing extra. A release here is a version + documentation
+  milestone (and a GitHub Release), not a deploy event.
+- If `apps/docs` (Storybook) or any package is ever wired to actually deploy or
+  publish on tag/push, document that pipeline here explicitly rather than
+  assuming a future reader will infer it.
+
+### Cutting a release
+
+**Before executing any step below** (version bump, tag, push), present a short
+plan - target version and a one-line summary of what's included - and get
+explicit approval. An instruction that already names the exact version
+("create a v0.1.0 release") counts as that approval for this one release;
+don't re-ask for something already explicitly requested, but do still state
+the plan before acting.
+
+1. Confirm the working tree is clean and `pnpm lint && pnpm typecheck && pnpm build`
+   pass on `main`.
+2. `pnpm version <patch|minor|major>` on `main`.
+3. `git push --follow-tags`.
+4. Add a dated entry to "Release notes" below (newest first), then
+   `gh release create vX.Y.Z --title vX.Y.Z --notes-file -` with that entry's
+   text.
+
+### Publishing packages (not done yet)
+
+Every package under `packages/*` is `private: true` - `pnpm release`
+(`pnpm build && changeset publish`) and `pnpm changeset` exist but have never
+been run for an actual publish. Don't run either preemptively; a repo-level
+release (above) is independent of ever publishing a package. When a package
+is first made public, add the real publish flow here rather than assuming
+the existing Changesets config is sufficient as-is.
+
+### Release notes
+
+Newest first. Add an entry here as part of cutting each release (step 4
+above), not before, since the version number isn't final until the bump.
+
+### Hard rules
+
+- Never execute a release (version bump, tag, push) without first presenting
+  a plan and getting explicit approval - a message that already names the
+  target version satisfies this for that release.
+- Never bump the version by hand-editing `package.json` - use `pnpm version`.
+- Never reuse or retag an already-published version number; cut a new patch
+  instead.
+- Never force-push over a published release tag.
+- Never assume a tag or a push triggers a deploy - no pipeline is wired to
+  either in this repo.
+- Never run `pnpm release` / `changeset publish` unless explicitly asked to
+  actually publish a package - every package is still private.
+
 ## Non-negotiable architecture rules
 
 **Tokens: primitive has no meaning, components touch semantic only.**
