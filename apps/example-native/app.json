@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "example-native",
+    "slug": "example-native",
+    "scheme": "example-native",
+    "version": "0.0.0",
+    "sdkVersion": "57.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

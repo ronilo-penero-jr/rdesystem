@@ -1,0 +1,12 @@
+/* Relative path, not the "@rde/tokens/css" package export: Vite's CSS
+   @import resolution for bare npm specifiers is version-dependent, while a
+   relative path into the workspace package's generated output always works. */
+@import "../../../packages/tokens/dist/css/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}

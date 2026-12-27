@@ -1,0 +1,7 @@
+{
+  "extends": "@rde/config-typescript/react-library.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src", ".storybook"]
+}

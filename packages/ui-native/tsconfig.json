@@ -1,0 +1,9 @@
+{
+  "extends": "@rde/config-typescript/react-native-library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["src"]
+}

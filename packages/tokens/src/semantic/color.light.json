@@ -1,0 +1,47 @@
+{
+  "color": {
+    "bg": {
+      "canvas": { "$value": "{color.gray.50}", "$type": "color" },
+      "surface": { "$value": "{color.gray.0}", "$type": "color" },
+      "subtle": { "$value": "{color.gray.100}", "$type": "color" }
+    },
+    "text": {
+      "primary": { "$value": "{color.gray.900}", "$type": "color" },
+      "secondary": { "$value": "{color.gray.600}", "$type": "color" },
+      "muted": { "$value": "{color.gray.500}", "$type": "color" },
+      "inverse": { "$value": "{color.gray.0}", "$type": "color" }
+    },
+    "border": {
+      "default": { "$value": "{color.gray.200}", "$type": "color" },
+      "strong": { "$value": "{color.gray.300}", "$type": "color" },
+      "focus": { "$value": "{color.blue.500}", "$type": "color" },
+      "danger": { "$value": "{color.red.300}", "$type": "color" }
+    },
+    "action": {
+      "primary": {
+        "bg": { "$value": "{color.blue.600}", "$type": "color" },
+        "bgHover": { "$value": "{color.blue.700}", "$type": "color" },
+        "bgActive": { "$value": "{color.blue.800}", "$type": "color" },
+        "fg": { "$value": "{color.gray.0}", "$type": "color" }
+      },
+      "secondary": {
+        "bg": { "$value": "{color.gray.100}", "$type": "color" },
+        "bgHover": { "$value": "{color.gray.200}", "$type": "color" },
+        "bgActive": { "$value": "{color.gray.300}", "$type": "color" },
+        "fg": { "$value": "{color.gray.900}", "$type": "color" }
+      },
+      "danger": {
+        "bg": { "$value": "{color.red.600}", "$type": "color" },
+        "bgHover": { "$value": "{color.red.700}", "$type": "color" },
+        "bgActive": { "$value": "{color.red.800}", "$type": "color" },
+        "fg": { "$value": "{color.gray.0}", "$type": "color" }
+      },
+      "ghost": {
+        "bg": { "$value": "transparent", "$type": "color" },
+        "bgHover": { "$value": "{color.gray.100}", "$type": "color" },
+        "bgActive": { "$value": "{color.gray.200}", "$type": "color" },
+        "fg": { "$value": "{color.gray.900}", "$type": "color" }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@rde/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@rde/config-eslint": "workspace:*",
+    "@rde/config-typescript": "workspace:*",
+    "typescript": "5.9.3"
+  }
+}

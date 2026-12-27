@@ -1,0 +1,21 @@
+{
+  "name": "@rde/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./css": "./dist/css/tokens.css",
+    "./theme": "./dist/ts/tokens.ts",
+    "./vars": "./dist/ts/vars.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.1"
+  }
+}

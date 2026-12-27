@@ -1,0 +1,27 @@
+{
+  "name": "rdesystem",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Cross-platform design system: tokens, web UI (React/Tailwind) and native UI (React Native/NativeWind) kept in sync from a single source of truth.",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "tokens:build": "pnpm --filter @rde/tokens build",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "eslint": "9.39.5",
+    "prettier": "3.10.3",
+    "turbo": "2.11.17",
+    "typescript": "5.9.3"
+  }
+}
